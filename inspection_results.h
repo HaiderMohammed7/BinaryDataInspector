@@ -22,4 +22,28 @@ typedef struct
 
 } IntegerInspectionResult;
 
+
+typedef struct
+{
+    unsigned char character;
+    unsigned char ascii_value;
+
+    char hexadecimal[3];
+    char binary[9];
+
+} StringCharacterInfo;
+
+typedef struct
+{
+    const char* value;
+
+    size_t length;
+    size_t storage_size;
+
+    const unsigned char* bytes;
+
+    StringCharacterInfo* characters;
+
+} StringInspectionResult;
+
 #endif
