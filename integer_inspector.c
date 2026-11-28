@@ -205,10 +205,14 @@ bool inspect_integer(DataType type,const void* value,IntegerInspectionResult* re
     }
 
     if (!uint_to_hex(raw_value, result->hexadecimal, sizeof(result->hexadecimal)))
-        return false;}
+    {
+        return false;
+    }
 
     if (!uint_to_binary(raw_value, bit_count, result->binary, sizeof(result->binary)))
+    {
         return false;
+    }  
 
     return true;
 }
