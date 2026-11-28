@@ -1,4 +1,28 @@
+# Build output
 build/
 *.obj
 *.exe
+*.dll
+*.pdb
+
+# Visual Studio
 .vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Debug files
+Debug/
+Release/
+x64/
+x86/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Operating system
+Thumbs.db
+Desktop.ini
