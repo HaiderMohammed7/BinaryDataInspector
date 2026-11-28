@@ -28,7 +28,7 @@ typedef struct
     unsigned char character;
     unsigned char ascii_value;
 
-    char hexadecimal[3];
+    char hexadecimal[5];
     char binary[9];
 
 } StringCharacterInfo;
@@ -45,5 +45,27 @@ typedef struct
     StringCharacterInfo* characters;
 
 } StringInspectionResult;
+
+typedef struct
+{
+    DataType type;
+    const char* type_name;
+
+    size_t size;
+
+    char decimal[64];
+    char hexadecimal[19];
+    char binary[65];
+
+    char sign_bit;
+    char exponent[12];
+    char fraction[53];
+
+    size_t exponent_length;
+    size_t fraction_length;
+
+    unsigned char bytes[sizeof(double)];
+
+} FloatInspectionResult;
 
 #endif

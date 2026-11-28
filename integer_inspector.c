@@ -1,5 +1,6 @@
 #include "integer_inspector.h"
 #include "type_inspector.h"
+#include "binary_utils.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -203,16 +204,11 @@ bool inspect_integer(DataType type,const void* value,IntegerInspectionResult* re
         raw_value &= (1ULL << bit_count) - 1ULL;
     }
 
-    snprintf(result->hexadecimal, sizeof(result->hexadecimal), "0x%llX", raw_value);
+    if (!uint_to_hex(raw_value, result->hexadecimal, sizeof(result->hexadecimal)))
+        return false;}
 
-    for (size_t i = 0; i < bit_count; i++)
-    {
-        size_t bit_position = bit_count - 1 - i;
-
-        result->binary[i] = ((raw_value >> bit_position) & 1ULL) ? '1' : '0';
-    }
-
-    result->binary[bit_count] = '\0';
+    if (!uint_to_binary(raw_value, bit_count, result->binary, sizeof(result->binary)))
+        return false;
 
     return true;
 }

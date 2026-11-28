@@ -1,4 +1,5 @@
 #include "string_inspector.h"
+#include "binary_utils.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -6,9 +7,7 @@
 bool inspect_string(const char* value, StringInspectionResult* result)
 {
     if (value == NULL || result == NULL)
-    {
         return false;
-    }
 
     result->value = NULL;
     result->length = 0;
@@ -24,9 +23,7 @@ bool inspect_string(const char* value, StringInspectionResult* result)
     result->bytes = (const unsigned char*)value;
 
     if (length == 0)
-    {
         return true;
-    }
 
     result->characters = malloc(length * sizeof(StringCharacterInfo));
 
@@ -49,16 +46,17 @@ bool inspect_string(const char* value, StringInspectionResult* result)
         info->character = character;
         info->ascii_value = character;
 
-        snprintf(info->hexadecimal, sizeof(info->hexadecimal), "%02X", (unsigned int)character);
-
-        for (size_t bit = 0; bit < 8; bit++)
+        if (!uint_to_hex(character, info->hexadecimal, sizeof(info->hexadecimal)))
         {
-            size_t position = 7 - bit;
-
-            info->binary[bit] = ((character >> position) & 1U) ? '1' : '0';
+            free_string_inspection_result(result);
+            return false;
         }
 
-        info->binary[8] = '\0';
+        if (!uint_to_binary(character, 8, info->binary, sizeof(info->binary)))
+        {
+            free_string_inspection_result(result);
+            return false;
+        }
     }
 
     return true;
